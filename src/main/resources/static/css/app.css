@@ -281,6 +281,11 @@ th {
     background: #fff8e8;
 }
 
+.status-pending {
+    background: #fff3cd;
+    color: #664d03;
+}
+
 .order-id {
     display: inline-block;
     max-width: 13rem;

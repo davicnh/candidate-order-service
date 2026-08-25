@@ -1,12 +1,11 @@
 package com.tsystems.challenge.orders.service;
 
-import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.util.Map;
 
-@Component
-public class LocalCatalogPriceService {
+
+public class LocalCatalogPriceService implements PriceService {
     private static final Map<String, BigDecimal> PRICES = Map.of(
             "SKU-1001", new BigDecimal("19.99"),
             "SKU-1002", new BigDecimal("29.50"),
@@ -18,7 +17,8 @@ public class LocalCatalogPriceService {
             "SKU-1008", new BigDecimal("5.49")
     );
 
-    public BigDecimal priceFor(String productId) {
+    @Override
+    public BigDecimal priceFor(String productId, String country, String currency) {
         BigDecimal price = PRICES.get(productId);
         if (price == null) {
             throw new IllegalArgumentException("Unknown product: " + productId);

@@ -14,6 +14,9 @@ public record Order(
         BigDecimal unitPrice,
         BigDecimal totalPrice,
         OrderStatus status,
+        String pricingError,
+        int pricingAttempts,
+        Instant lastPricingAttemptAt,
         Instant createdAt
 ) {
 }

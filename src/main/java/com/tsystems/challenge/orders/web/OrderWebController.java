@@ -7,12 +7,9 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
+import org.springframework.web.bind.annotation.PathVariable;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -64,6 +61,13 @@ public class OrderWebController {
         }
     }
 
+    @PostMapping("/ui/orders/{id}/retry")
+    public String retryPricing(@PathVariable UUID id, RedirectAttributes redirectAttributes) {
+        orderService.retryPricing(id);
+        redirectAttributes.addAttribute("created", id);
+        return "redirect:/";
+    }
+
     private void addDashboardData(Model model) {
         List<Order> orders = orderService.list().stream()
                 .sorted(Comparator.comparing(Order::createdAt).reversed())
@@ -72,7 +76,9 @@ public class OrderWebController {
         long confirmed = orders.stream()
                 .filter(order -> order.status() == OrderStatus.CONFIRMED)
                 .count();
-        long awaitingAttention = orders.size() - confirmed;
+
+        long awaitingAttention = orders.stream().filter(order -> order.status() == OrderStatus.NEEDS_ATTENTION).count();
+
         long withoutPrice = orders.stream()
                 .filter(order -> order.unitPrice() == null)
                 .count();
