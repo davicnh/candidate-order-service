@@ -47,7 +47,7 @@ The in-memory repository and simple domain model are intentional starter constra
 
 ## Browser UI
 
-The starter includes a deliberately small browser interface at `http://localhost:8080/`. It is rendered on the server with Thymeleaf and contains only HTML and CSS on the client side.
+The starter includes a deliberately small browser interface at `http://localhost:8081/`. It is rendered on the server with Thymeleaf and contains only HTML and CSS on the client side.
 
 The screen lets a store user:
 
@@ -161,9 +161,9 @@ Run the application:
 mvn spring-boot:run
 ```
 
-The application starts on `http://localhost:8080`.
+The application starts on `http://localhost:8081`.
 
-Open `http://localhost:8080/` in a browser to use the supplied HTML/CSS dashboard. The REST API remains available under `/api/orders`.
+Open `http://localhost:8081/` in a browser to use the supplied HTML/CSS dashboard. The REST API remains available under `/api/orders`.
 
 ## Submission
 
